@@ -85,8 +85,8 @@ footer{text-align:center;padding:90px 20px 70px;border-top:1px solid var(--line)
 .lb .icon-btn:hover{background:rgba(255,255,255,.14)}
 #lbFav.on svg{fill:#ff6b81;stroke:#ff6b81}
 #lbFav svg{stroke:#fff;stroke-width:1.6;fill:none}
-.lb-stage{position:absolute;inset:56px 0 20px;display:grid;place-items:center;touch-action:pan-y}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .35s,transform .35s;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.lb-stage{position:absolute;inset:56px 0 20px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;min-height:0;min-width:0;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .35s,transform .35s;box-shadow:0 20px 80px rgba(0,0,0,.6)}
 .lb-stage img.out{opacity:0}
 .lb-spin{position:absolute;width:30px;height:30px;border:2px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;opacity:0;pointer-events:none}
 .lb-spin.on{opacity:1}
