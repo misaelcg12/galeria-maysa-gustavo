@@ -227,6 +227,10 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+/* ---------- frase ---------- */
+const qs = document.getElementById('frase');
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { qs.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(qs);
+
 /* ---------- init ---------- */
 build();
 const m = location.hash.match(/#foto-(\d+)/);

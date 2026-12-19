@@ -42,9 +42,20 @@ a{color:inherit;text-decoration:none}
 @keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
+/* frase */
+.quote{text-align:center;padding:clamp(70px,11vw,140px) 24px clamp(30px,5vw,60px);background:var(--bg)}
+.quote blockquote{max-width:780px;margin:0 auto;font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.6vw,44px);line-height:1.35;color:var(--ink)}
+.quote blockquote p+p{margin-top:1.1em}
+.quote strong{font-weight:500}
+.quote em{font-style:italic;color:var(--gold)}
+.quote cite{display:block;margin-top:34px;font-style:normal;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.quote cite::before{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:0 auto 22px}
+.quote blockquote{opacity:0;transform:translateY(22px);transition:opacity 1.2s,transform 1.2s}
+.quote.in blockquote{opacity:1;transform:none}
+
 /* galeria */
 main{padding:0 var(--gap) 40px;max-width:1900px;margin:0 auto}
-.intro{text-align:center;padding:72px 16px 44px}
+.intro{text-align:center;padding:30px 16px 40px}
 .count{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:300}
 .note{margin-top:10px;font-size:13px;color:var(--mute);letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);grid-auto-flow:dense;grid-auto-rows:var(--row,40px)}
