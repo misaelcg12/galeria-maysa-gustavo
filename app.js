@@ -13,13 +13,19 @@ const RANGES = {            // limites por índice da foto (0 = primeira)
   making: [0, 191], cerimonia: [192, 808], sociais: [809, 1044],
   recepcao: [1045, 1484], festa: [1485, 99999],
 };
-const inR = (k, i) => i >= RANGES[k][0] && i <= RANGES[k][1];
+// fotos de decoração (sem pessoas): salões, mesas, doces, buffet, flores
+const DECOR = new Set([814, 830, 831, 832, 833, 838, 841, 844, 847, 857, 858, 877, 878, 887, 894, 896, 897, 899,
+  915, 924, 925, 932, 936, 946, 947, 949, 962, 970, 1181, 1182, 1183]);
+const addR = (a, b, skip = []) => { for (let i = a; i <= b; i++) if (!skip.includes(i)) DECOR.add(i); };
+addR(976, 1036, [1004, 1006, 1008, 1010, 1013]); addR(1550, 1557); addR(1561, 1564);
+const inR = (k, i) => i >= RANGES[k][0] && i <= RANGES[k][1] && !DECOR.has(i);
 const FILTERS = [
   { k: 'all', label: 'Todas', test: () => true },
   { k: 'making', label: 'Making of', test: i => inR('making', i) },
   { k: 'cerimonia', label: 'Cerimônia', test: i => inR('cerimonia', i) },
   { k: 'sociais', label: 'Fotos sociais', test: i => inR('sociais', i) },
   { k: 'recepcao', label: 'Recepção', test: i => inR('recepcao', i) },
+  { k: 'decor', label: 'Decoração', test: i => DECOR.has(i) },
   { k: 'festa', label: 'Festa', test: i => inR('festa', i) },
   { k: 'fav', label: '♥ Favoritas', test: i => favs.has(i) },
 ];
