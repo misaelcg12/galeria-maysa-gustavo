@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center;background:#2a2623}
-.hero-img{position:absolute;inset:-4%;background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s ease-out;will-change:transform}
+.hero-img{position:absolute;inset:-4%;background:center 40%/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 8s ease-out;will-change:transform}
 .hero-img.in{opacity:1;transform:scale(1)}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.35),rgba(20,14,10,.18) 40%,rgba(20,14,10,.6))}
 .hero-text{position:relative;padding:0 24px;animation:rise 1.4s .3s both cubic-bezier(.2,.7,.2,1)}

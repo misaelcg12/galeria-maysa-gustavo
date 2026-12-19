@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const P = window.PHOTOS;               // [driveId, minutosDoDia]
-const COVER = 0;                        // índice da foto de capa (ajustado abaixo)
+const COVER = 1079;                        // índice da foto de capa (ajustado abaixo)
 const $ = s => document.querySelector(s);
 const grid = $('#grid'), loader = $('#loader'), sentinel = $('#sentinel');
 const FKEY = 'galeria-maysa-gustavo-favs';
