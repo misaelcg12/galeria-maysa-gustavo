@@ -8,14 +8,19 @@ const FKEY = 'galeria-maysa-gustavo-favs';
 const url = (id, w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
 const alt = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 
-/* ---------- momentos (por horário real da foto) ---------- */
-const hh = m => Math.floor(m / 60);
+/* ---------- momentos do casamento ---------- */
+const RANGES = {            // limites por índice da foto (0 = primeira)
+  making: [0, 191], cerimonia: [192, 808], sociais: [809, 1044],
+  recepcao: [1045, 1484], festa: [1485, 99999],
+};
+const inR = (k, i) => i >= RANGES[k][0] && i <= RANGES[k][1];
 const FILTERS = [
   { k: 'all', label: 'Todas', test: () => true },
-  { k: 'a', label: '12h – 15h', test: i => hh(P[i][1]) < 15 },
-  { k: 'b', label: '15h – 17h', test: i => hh(P[i][1]) >= 15 && hh(P[i][1]) < 17 },
-  { k: 'c', label: '17h – 19h', test: i => hh(P[i][1]) >= 17 && hh(P[i][1]) < 19 },
-  { k: 'd', label: '19h – 22h', test: i => hh(P[i][1]) >= 19 },
+  { k: 'making', label: 'Making of', test: i => inR('making', i) },
+  { k: 'cerimonia', label: 'Cerimônia', test: i => inR('cerimonia', i) },
+  { k: 'sociais', label: 'Fotos sociais', test: i => inR('sociais', i) },
+  { k: 'recepcao', label: 'Recepção', test: i => inR('recepcao', i) },
+  { k: 'festa', label: 'Festa', test: i => inR('festa', i) },
   { k: 'fav', label: '♥ Favoritas', test: i => favs.has(i) },
 ];
 let favs = new Set();
